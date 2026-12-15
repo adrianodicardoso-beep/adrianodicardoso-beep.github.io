@@ -53,6 +53,9 @@ h2{font-size:clamp(30px,4.4vw,46px);line-height:1.12;max-width:22ch;margin-botto
 .grid{display:grid;gap:16px}
 .g3{grid-template-columns:repeat(3,1fr)}
 .g4{grid-template-columns:repeat(4,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+.g5 .tema{padding:18px 16px}
+.g5 .tema h3{font-size:19px;white-space:nowrap}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column}
 .card h3{font-size:25px;line-height:1.2;margin:10px 0 10px}
 .card p{color:#C2CCCE;font-size:17px}
@@ -123,7 +126,7 @@ footer .social{display:flex;gap:22px;font-size:17px}
 footer .social a:hover{color:var(--blue)}
 footer small{display:block;color:var(--muted);font-size:13px;margin-top:6px;max-width:60ch}
 @media (max-width:900px){
- .g3,.g4{grid-template-columns:1fr 1fr}
+ .g3,.g4,.g5{grid-template-columns:1fr 1fr}
  .about,.formbox{grid-template-columns:1fr;gap:36px}
  .photo{max-width:340px}
  .steps li{grid-template-columns:60px 1fr}
@@ -135,7 +138,7 @@ footer small{display:block;color:var(--muted);font-size:13px;margin-top:6px;max-
 @media (max-width:600px){
  body{font-size:17px}
  .wrap{padding:0 20px}
- .g3,.g4,.how,.two{grid-template-columns:1fr}
+ .g3,.g4,.g5,.how,.two{grid-template-columns:1fr}
  section{padding:64px 0}
  .hero{padding:48px 0 40px}
  .emblem{height:44px;margin-bottom:28px}
@@ -224,15 +227,17 @@ footer small{display:block;color:var(--muted);font-size:13px;margin-top:6px;max-
  <div class="sh"><span class="num">03 <i>/ 06</i></span><span class="lbl">O que eu ensino</span></div>
  <h2>Tudo o que mexe <span class="hl">com o seu dinheiro</span>, sem complicação.</h2>
  <p class="intro">Os mesmos temas que você encontra no meu Instagram, cada um com a sua cor.</p>
- <div class="grid g4">
-  <div class="tema" style="--c:#6FD3A6"><h3>Organização financeira</h3><p>Orçamento, reserva de emergência e plano para sair das dívidas.</p></div>
-  <div class="tema" style="--c:#80BDFB"><h3>Investimentos</h3><p>Renda fixa, Tesouro, fundos, ações e como montar a sua carteira.</p></div>
-  <div class="tema" style="--c:#F4BE5E"><h3>Notícias e mercado</h3><p>Selic, inflação e o que cada notícia muda no seu bolso.</p></div>
-  <div class="tema" style="--c:#F2836B"><h3>Impostos e direitos</h3><p>Imposto de Renda, isenções e os seus direitos como cliente bancário.</p></div>
-  <div class="tema" style="--c:#B49CF4"><h3>Aposentadoria e futuro</h3><p>Previdência, INSS e o caminho para a independência financeira.</p></div>
-  <div class="tema" style="--c:#F28DB4"><h3>Comportamento e hábitos</h3><p>Decisões de consumo, dinheiro em família e hábitos que duram.</p></div>
-  <div class="tema" style="--c:#4FD1D9"><h3>Proteção e saúde</h3><p>Seguros e plano de saúde na medida certa, sem pagar a mais.</p></div>
-  <div class="tema" style="--c:#C6E36A"><h3>Crédito, cartões e milhas</h3><p>Juros, cartão, score, empréstimos e milhas a seu favor.</p></div>
+ <div class="grid g5">
+  <div class="tema" style="--c:#FF8A3D"><h3>Mercado</h3><p>Selic, inflação, dólar e o que cada notícia muda no seu bolso.</p></div>
+  <div class="tema" style="--c:#6FD3A6"><h3>Organização</h3><p>Orçamento, reserva de emergência, metas e controle de gastos.</p></div>
+  <div class="tema" style="--c:#FF5A5F"><h3>Dívidas</h3><p>Juros, renegociação, empréstimos e um plano para sair do vermelho.</p></div>
+  <div class="tema" style="--c:#C6E36A"><h3>Cartões</h3><p>Anuidade, limite, cashback e milhas a seu favor.</p></div>
+  <div class="tema" style="--c:#80BDFB"><h3>Investimentos</h3><p>Renda fixa, Tesouro, FGC, fundos, ações e como montar a sua carteira.</p></div>
+  <div class="tema" style="--c:#4FD1D9"><h3>Seguros</h3><p>Seguro de vida, plano de saúde e proteção na medida certa.</p></div>
+  <div class="tema" style="--c:#B49CF4"><h3>Aposentadoria</h3><p>Previdência, INSS e o caminho para a independência financeira.</p></div>
+  <div class="tema" style="--c:#F4BE5E"><h3>Impostos</h3><p>Imposto de Renda, isenções e os seus direitos como consumidor.</p></div>
+  <div class="tema" style="--c:#8A5CF6"><h3>Patrimônio</h3><p>Imóvel, carro, sucessão e como proteger o que você construiu.</p></div>
+  <div class="tema" style="--c:#F28DB4"><h3>Comportamento</h3><p>Decisões de consumo, dinheiro em família e hábitos que duram.</p></div>
  </div>
 </div></section>
 
