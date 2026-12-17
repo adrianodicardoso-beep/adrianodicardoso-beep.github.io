@@ -250,6 +250,51 @@ body.hide .v{filter:blur(7px);user-select:none}
 @keyframes gira{to{transform:rotate(360deg)}}
 .ditem .ic.bad{color:var(--bad)}
 .vazio{color:var(--dim);padding:14px 0}
+/* ===== painel master ===== */
+#adm{min-height:100vh;display:flex;flex-direction:column}
+.adm-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--side);position:sticky;top:0;z-index:5}
+.adm-top .brand .bn{font-size:22px}
+.adm-top .acts{display:flex;gap:8px;flex-wrap:wrap}
+.adm-grid{flex:1;display:grid;grid-template-columns:360px minmax(0,1fr);min-height:0}
+.adm-lista{border-right:1px solid var(--line);background:var(--panel2);display:flex;flex-direction:column;min-height:calc(100vh - 73px)}
+.adm-lista .busca{padding:14px;border-bottom:1px solid var(--line)}
+.adm-lista .resumo{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.adm-cli{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 16px;color:var(--text);align-items:flex-start}
+.adm-cli:hover{background:rgba(255,255,255,.03)}
+.adm-cli.on{background:var(--blue2)}
+.adm-cli .tx{flex:1;min-width:0}
+.adm-cli .nm{display:flex;justify-content:space-between;gap:8px}
+.adm-cli small{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-cli .bdg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.adm-cli.off .nm span:first-child{color:var(--dim)}
+.adm-det{padding:24px;min-width:0}
+.adm-vazio{height:100%;display:grid;place-items:center;text-align:center;color:var(--muted)}
+.adm-hd{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-bottom:16px}
+.adm-hd h1{font-size:clamp(26px,3vw,36px);line-height:1.1}
+.adm-hd .acts{display:flex;gap:8px;flex-wrap:wrap}
+.adm-chat{height:calc(100vh - 290px);min-height:440px}
+.adm-doc{display:grid;grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.adm-doc:last-child{border-bottom:0}
+.adm-doc select,.adm-doc input{min-height:42px;padding:8px 10px;font-size:15px}
+.adm-doc .files{font-size:13px;color:var(--muted)}
+.voltar{display:none}
+@media(max-width:860px){
+ .adm-grid{grid-template-columns:1fr}
+ .adm-lista{min-height:0;border-right:0}
+ #adm.det .adm-lista{display:none}
+ #adm:not(.det) .adm-det{display:none}
+ .voltar{display:inline-flex}
+ .adm-det{padding:16px}
+ .adm-doc{grid-template-columns:1fr}
+ .adm-chat{height:calc(100vh - 250px)}
+ .adm-top{padding:12px 14px}
+ .adm-top .acts .btn span{display:none}
+ .adm-top .brand small{display:none}
+ .adm-top .acts{flex-wrap:nowrap}
+ .adm-chat{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ .adm-chat .topics{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}
+ .adm-chat .topics button{min-width:170px;border-bottom:0;border-right:1px solid var(--line)}
+}
 </style>
 </head>
 
@@ -385,6 +430,28 @@ body.hide .v{filter:blur(7px);user-select:none}
 </div>
 <div class="toast" id="toast" role="status"></div>
 <div class="loading hidden" id="loading" role="status" aria-live="polite"><div class="spin"></div><span id="loadingTxt">Carregando…</span></div>
+
+<!-- ============ PAINEL MASTER (Adriano) ============ -->
+<div id="adm" class="hidden">
+ <header class="adm-top">
+  <div class="brand"><div class="mono">B</div><div><div class="bn">Bússola</div><small>Painel do Adriano · acesso master</small></div></div>
+  <div class="acts">
+   <button class="btn sm" id="admAtualiza" title="Atualizar"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 5v6h-6"/></svg><span>Atualizar</span></button>
+   <a class="btn sm" id="admPlan" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg><span>Planilha</span></a>
+   <button class="btn sm" id="admSair"><svg class="i" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span>Sair</span></button>
+  </div>
+ </header>
+ <div class="adm-grid">
+  <section class="adm-lista" aria-label="Clientes">
+   <div class="busca">
+    <input class="inp" id="admBusca" placeholder="Buscar cliente por nome ou e-mail" aria-label="Buscar cliente">
+    <div class="resumo" id="admResumo"></div>
+   </div>
+   <div id="admClientes" style="overflow:auto;flex:1"></div>
+  </section>
+  <section class="adm-det" id="admDet"><div class="adm-vazio"><div><h2 style="font-size:24px">Escolha uma cliente</h2><p class="sub">As conversas com mensagem nova aparecem primeiro.</p></div></div></section>
+ </div>
+</div>
 
 <script>
 {
@@ -712,14 +779,14 @@ function mostra(id){$$('.stp').forEach(f=>f.classList.toggle('hidden',f.id!==id)
 function abreApp(){$('#login').classList.add('hidden');$('#app').classList.remove('hidden');$('#tabbar').classList.remove('hidden');cabecalho();if(!location.hash)history.replaceState(null,'','#inicio');route()}
 async function carrega(){
  loading(true,'Abrindo o seu Bússola…');
- try{const d=await api('dados');Object.assign(S,adapta(d));abreApp()}
+ try{const d=await api('dados');if(d.admin){abreAdm(d);return}Object.assign(S,adapta(d));abreApp()}
  catch(e){if(e.publico)toast(e.message);else toast('Não consegui abrir agora. Confira a internet e tente de novo.');sair(true)}
  finally{loading(false)}
 }
 function sair(silencioso){
  if(TOKEN&&!DEMO&&!silencioso)api('sair').catch(()=>{});
  TOKEN=null;store.set('bsToken',null);
- $('#app').classList.add('hidden');$('#tabbar').classList.add('hidden');$('#login').classList.remove('hidden');
+ $('#app').classList.add('hidden');$('#tabbar').classList.add('hidden');$('#adm').classList.add('hidden');$('#login').classList.remove('hidden');
  $$('.stp input[type=password]').forEach(i=>i.value='');mostra('fEntrar');
 }
 async function envia(form,fn){
@@ -804,6 +871,106 @@ document.addEventListener('change',e=>{if(e.target.id==='fileIn'){upload(e.targe
 document.addEventListener('dragover',e=>{const d=e.target.closest('#drop');if(d){e.preventDefault();d.classList.add('over')}});
 document.addEventListener('dragleave',e=>{const d=e.target.closest('#drop');if(d)d.classList.remove('over')});
 document.addEventListener('drop',e=>{const d=e.target.closest('#drop');if(d){e.preventDefault();d.classList.remove('over');upload(e.dataTransfer.files)}});
+
+/* ====== PAINEL MASTER ====== */
+const A={lista:[],sel:null,d:null,aba:'conversas',topic:null};
+const iniciais=n=>String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(p=>p[0].toUpperCase()).join('');
+const waLink=c=>{const n=String(c||'').replace(/\D/g,'');return n.length>=10?'https://wa.me/'+(n.length<=11?'55':'')+n:''};
+function abreAdm(d){
+ $('#login').classList.add('hidden');$('#app').classList.add('hidden');$('#tabbar').classList.add('hidden');$('#adm').classList.remove('hidden');
+ if(d&&d.planilha)$('#admPlan').href=d.planilha;else $('#admPlan').classList.add('hidden');
+ history.replaceState(null,'',location.pathname+location.search);
+ admLista();
+}
+async function admLista(){
+ loading(true,'Carregando clientes…');
+ try{const r=await api('adm_lista');A.lista=r.clientes||[];drawLista();if(A.sel)await admAbre(A.sel,true)}
+ catch(e){toast(e.publico?e.message:'Não consegui carregar. Tente de novo.')}
+ finally{loading(false)}
+}
+function drawLista(){
+ const q=$('#admBusca').value.trim().toLowerCase();
+ const L=A.lista.filter(c=>!q||(c.nome+' '+c.email).toLowerCase().includes(q));
+ const nm=A.lista.reduce((s,c)=>s+c.naoLidas,0),na=A.lista.reduce((s,c)=>s+c.analise,0);
+ $('#admResumo').innerHTML=`<span class="pill">${A.lista.length} ${A.lista.length===1?'cliente':'clientes'}</span>${nm?`<span class="pill bl">${nm} ${nm===1?'mensagem nova':'mensagens novas'}</span>`:''}${na?`<span class="pill wa">${na} ${na===1?'documento':'documentos'} para analisar</span>`:''}`;
+ $('#admClientes').innerHTML=L.length?L.map(c=>`<button class="adm-cli ${c.email===A.sel?'on':''} ${c.ativo?'':'off'}" data-cli="${esc(c.email)}"><div class="av">${esc(iniciais(c.nome))}</div><div class="tx"><div class="nm"><span>${esc(c.nome||c.email)}</span><small style="flex:none">${esc((c.ultima||'').slice(0,5))}</small></div><small>${c.ultimaTexto?(c.ultimaDe==='Adriano'?'Você: ':'')+esc(c.ultimaTexto):esc(c.email)}</small><div class="bdg">${c.naoLidas?`<span class="pill bl">${c.naoLidas} ${c.naoLidas===1?'nova':'novas'}</span>`:''}${c.analise?`<span class="pill wa">${c.analise} doc. para analisar</span>`:''}${c.ativo?'':'<span class="pill bad">pausada</span>'}<span class="pill">${esc(c.codigo)}</span></div></div></button>`).join(''):'<p class="sub" style="padding:16px">Nenhuma cliente cadastrada ainda. Quando alguém se cadastrar, aparece aqui e você recebe um e-mail.</p>';
+}
+async function admAbre(email,silencioso){
+ A.sel=email;drawLista();$('#adm').classList.add('det');
+ if(!silencioso)loading(true,'Abrindo…');
+ try{
+  A.d=await api('adm_cliente',{email});
+  const c=A.lista.find(x=>x.email===email);if(c)c.naoLidas=0;drawLista();
+  const ts=[...new Set(A.d.mensagens.map(m=>m.assunto))];if(!ts.includes(A.topic))A.topic=ts[ts.length-1]||'Conversa com o Adriano';
+  drawDet();
+ }catch(e){toast(e.publico?e.message:'Não consegui abrir. Tente de novo.')}
+ finally{loading(false)}
+}
+function drawDet(){
+ const d=A.d,c=d.cliente,wa=waLink(c.celular);
+ const nDoc=d.documentos.filter(x=>/an[aá]lise/i.test(x.situacao)).length;
+ $('#admDet').innerHTML=`<button class="btn sm voltar" data-a="voltar" style="margin-bottom:12px">← Clientes</button>
+ <div class="adm-hd"><div><div class="eyebrow">${esc(c.codigo)}${c.pacote?' · '+esc(c.pacote):''}${c.ativo?'':' · acesso pausado'}</div><h1>${esc(c.nome)}</h1><p class="sub">${esc(c.email)}${c.celular?' · '+esc(c.celular):''}${c.ultimo?' · último acesso '+esc(c.ultimo):''}</p></div>
+ <div class="acts">${d.pasta?`<a class="btn sm" href="${esc(d.pasta)}" target="_blank" rel="noopener">${I(IC.documentos)}Pasta no Drive</a>`:''}${wa?`<a class="btn sm" href="${esc(wa)}" target="_blank" rel="noopener">${I(IC.mensagens)}WhatsApp</a>`:''}</div></div>
+ <div class="tabs" role="tablist">${[['conversas','Conversas'],['documentos','Documentos'+(nDoc?` (${nDoc})`:'')],['envios','Arquivos enviados ('+d.envios.length+')'],['resumo','Sessões e plano']].map(([k,n])=>`<button role="tab" class="${A.aba===k?'on':''}" data-aba="${k}">${n}</button>`).join('')}</div>
+ <div id="admAba"></div>`;
+ drawAba();
+}
+function drawAba(){
+ const d=A.d,el=$('#admAba');$$('#admDet [data-aba]').forEach(b=>b.classList.toggle('on',b.dataset.aba===A.aba));
+ if(A.aba==='conversas'){
+  const ts=[...new Set(d.mensagens.map(m=>m.assunto))];if(!ts.includes(A.topic))ts.push(A.topic);
+  const L=d.mensagens.filter(m=>m.assunto===A.topic);
+  el.innerHTML=`<div class="chat adm-chat"><div class="topics">${ts.map(t=>{const u=d.mensagens.filter(m=>m.assunto===t).slice(-1)[0];return`<button class="${t===A.topic?'on':''}" data-atopic="${esc(t)}"><div class="tp"><span>${esc(t)}</span></div><small>${u?esc(u.texto):'Novo assunto'}</small></button>`}).join('')}<button data-a="novoAssunto"><div class="tp"><span class="bl">+ Novo assunto</span></div><small>Começar outra conversa</small></button></div>
+  <div class="conv"><div class="hd"><div class="av">${esc(iniciais(d.cliente.nome))}</div><div>${esc(A.topic)}<small>${esc(d.cliente.primeiro)} recebe um e-mail avisando da sua resposta</small></div></div>
+  <div class="msgs" id="admMsgs">${L.length?L.map(m=>`<div class="bub ${m.de==='Cliente'?'him':'me'}">${esc(m.texto)}<div class="meta">${m.de==='Cliente'?esc(d.cliente.primeiro)+' · ':''}${esc(m.quando)}</div></div>`).join(''):'<div class="bub sys">Nenhuma mensagem neste assunto ainda.</div>'}</div>
+  <div class="quick">${['Recebi, obrigado!','Vou analisar e te respondo até amanhã.','Pode enviar pela aba Documentos, por favor.'].map(q=>`<button data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+  <form class="compose" id="admForm"><textarea id="admTxt" rows="1" placeholder="Escreva para ${esc(d.cliente.primeiro)}…" aria-label="Mensagem"></textarea><button class="btn pri" type="submit" aria-label="Enviar">${I(IC.send)}</button></form></div></div>`;
+  const b=$('#admMsgs');b.scrollTop=b.scrollHeight;
+ }else if(A.aba==='documentos'){
+  const SIT=['Pendente','Em análise','Aprovado','Reenviar','Não se aplica'];
+  el.innerHTML=`<div class="card">${d.documentos.length?d.documentos.map(x=>`<div class="adm-doc" data-doc="${x.id}"><div>${esc(x.n)} <span class="lbl">· ${esc(x.c)}</span><div class="files">${x.f.length?esc(x.f.join(' · ')):'nada enviado ainda'}</div></div>
+   <select class="inp" aria-label="Situação">${SIT.map(s=>`<option ${s.toLowerCase()===String(x.situacao).toLowerCase()?'selected':''}>${s}</option>`).join('')}</select>
+   <input class="inp" placeholder="Observação para a cliente (opcional)" value="${esc(x.obs)}" aria-label="Observação">
+   <button class="btn sm" data-a="salvaDoc">Salvar</button></div>`).join(''):vazio('Sem checklist de documentos.')}</div>
+   <p class="note">Aprovado e Reenviar aparecem para a cliente nas Atualizações do portal. Os arquivos estão na pasta dela no Drive, em 03 Documentos enviados.</p>`;
+ }else if(A.aba==='envios'){
+  el.innerHTML=`<div class="card">${d.envios.length?d.envios.map(e=>`<div class="row"><div>${esc(e[2])}<div class="sub">${esc(e[1])} · ${esc(e[0])} · ${esc(e[3])} MB</div></div>${safeUrl(e[4])?`<a class="btn sm" href="${esc(e[4])}" target="_blank" rel="noopener">${I(IC.file)}Abrir</a>`:''}</div>`).join(''):vazio('Ela ainda não enviou arquivos.')}</div>`;
+ }else{
+  const s=d.sessoes,t=d.tarefas;
+  el.innerHTML=`<div class="grid g2"><div class="card"><h2>Sessões</h2>${s.length?s.map(x=>`<div class="row"><div>${esc(x.n)}. ${esc(x.titulo)}<div class="sub">${esc(x.data)} ${esc(x.hora)}</div></div><span class="pill ${/pr[oó]x/i.test(x.situacao)?'bl':'ok'}">${esc(x.situacao)}</span></div>`).join(''):vazio('Nenhuma sessão marcada.')}</div>
+  <div class="card"><h2>Tarefas dela</h2>${t.length?t.map(x=>`<div class="row"><div>${esc(x.t)}<div class="sub">${esc(x.s)}${x.prazo?' · até '+esc(x.prazo):''}</div></div><span class="pill ${x.d?'ok':''}">${x.d?'Feita':'Aberta'}</span></div>`).join(''):vazio('Nenhuma tarefa.')}</div></div>
+  <p class="note">Para marcar sessões, passar tarefas e preencher os números dela, edite as abas Sessoes, Tarefas, Plano, Metas e Numeros da planilha. O portal mostra na hora seguinte em que ela abrir.</p>`;
+ }
+}
+async function admEnviaMsg(txt){
+ txt=txt.trim();if(!txt)return;
+ const d=A.d;d.mensagens.push({quando:'enviando…',de:'Adriano',assunto:A.topic,texto:txt});drawAba();
+ try{const r=await api('adm_responder',{email:d.cliente.email,assunto:A.topic,texto:txt});d.mensagens[d.mensagens.length-1].quando=r.quando;drawAba();toast('Enviada. '+d.cliente.primeiro+' recebeu um aviso por e-mail.');
+  const c=A.lista.find(x=>x.email===d.cliente.email);if(c){c.ultimaTexto=txt.slice(0,90);c.ultimaDe='Adriano';drawLista()}}
+ catch(e){d.mensagens.pop();drawAba();$('#admTxt').value=txt;toast(e.publico?e.message:'Não enviou. Tente de novo.')}
+}
+$('#adm').addEventListener('click',async e=>{
+ const cli=e.target.closest('[data-cli]');if(cli){A.aba='conversas';A.topic=null;admAbre(cli.dataset.cli);return}
+ const ab=e.target.closest('[data-aba]');if(ab){A.aba=ab.dataset.aba;drawAba();return}
+ const tp=e.target.closest('[data-atopic]');if(tp){A.topic=tp.dataset.atopic;drawAba();return}
+ const q=e.target.closest('[data-q]');if(q){const t=$('#admTxt');t.value=(t.value?t.value+' ':'')+q.dataset.q;t.focus();return}
+ const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
+ if(k==='voltar'){$('#adm').classList.remove('det');A.sel=null;drawLista();return}
+ if(k==='novoAssunto'){const n=(prompt('Nome do novo assunto (ex.: Documentos do IR)')||'').trim();if(n){A.topic=n.slice(0,120);drawAba();setTimeout(()=>$('#admTxt')&&$('#admTxt').focus(),50)}return}
+ if(k==='salvaDoc'){const row=a.closest('[data-doc]'),sit=row.querySelector('select').value,obs=row.querySelector('input').value.trim();
+  a.disabled=true;a.textContent='Salvando…';
+  try{await api('adm_doc',{email:A.d.cliente.email,id:+row.dataset.doc,situacao:sit,obs});const x=A.d.documentos.find(z=>z.id===+row.dataset.doc);x.situacao=sit;x.obs=obs;
+   const c=A.lista.find(z=>z.email===A.d.cliente.email);if(c){c.analise=A.d.documentos.filter(z=>/an[aá]lise/i.test(z.situacao)).length;drawLista()}
+   toast('Documento: '+sit+'.');drawDet()}
+  catch(err){toast(err.publico?err.message:'Não salvou. Tente de novo.');a.disabled=false;a.textContent='Salvar'}
+ }
+});
+$('#adm').addEventListener('submit',e=>{if(e.target.id==='admForm'){e.preventDefault();const t=$('#admTxt');const v=t.value;t.value='';admEnviaMsg(v)}});
+$('#adm').addEventListener('keydown',e=>{if(e.target.id==='admTxt'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#admForm').requestSubmit()}});
+$('#admBusca').addEventListener('input',drawLista);
+$('#admAtualiza').addEventListener('click',admLista);
+$('#admSair').addEventListener('click',()=>{$('#adm').classList.add('hidden');$('#adm').classList.remove('det');A.sel=null;A.d=null;sair()});
 
 /* ====== INÍCIO ====== */
 $('#modoAviso').textContent=DEMO?'Demonstração: use qualquer e-mail e senha para ver o portal por dentro. Nada é enviado.':'Primeira vez aqui? Clique em "Criar meu cadastro".';
