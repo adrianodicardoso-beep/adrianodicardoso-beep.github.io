@@ -192,6 +192,11 @@ footer a:hover{color:var(--blue)}
 .aviso{border-left:3px solid var(--imp);padding:10px 14px;background:rgba(244,190,94,.08);border-radius:0 10px 10px 0;font-size:13.5px;color:#D9CFB9;margin-top:16px}
 .hrk{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}@media(max-width:760px){.hrk{grid-template-columns:minmax(0,1fr)}}
 .hrk .box{display:flex;flex-direction:column;gap:8px}.hrk .box h3{font-size:22px}.hrk .tl{display:flex;justify-content:space-between;gap:8px;font-size:15px;color:#C3CDCF;border-bottom:1px solid var(--line);padding:5px 0}.hrk .tl span:last-child{flex:none}
+/* guias de dívidas */
+.atl{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0 24px}@media(max-width:860px){.atl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.atl a{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel);min-height:44px}.atl a:hover{border-color:var(--c)}
+.atl b{display:block;font-size:19px;line-height:1.2;color:var(--c)}.atl span{display:block;font-size:14px;color:#C3CDCF;margin-top:4px}
+#v-dividas .res .v{color:var(--c)}.res .ln{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:#C3CDCF;border-bottom:1px solid var(--line);padding:6px 0}.res .ln b{color:var(--text);white-space:nowrap}.res .ok{font-size:15px;color:var(--text);margin-top:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -285,13 +290,160 @@ footer a:hover{color:var(--blue)}
 
 <!-- DÍVIDAS -->
 <section class="view" id="v-dividas" style="--c:var(--div)">
- <div class="phead"><span class="tag">Dívidas</span><h1>Sair do vermelho começa por saber quanto custa</h1><p>Juros, renegociação, nome sujo, empréstimos e o caminho para voltar a respirar.</p></div>
+ <div class="phead"><span class="tag">Dívidas</span><h1>Nem toda dívida é ruim. O que decide é quanto ela custa</h1><p>Financiamento de imóvel e de carro, renegociação, juros e nome sujo: a conta antes de assinar e o caminho para sair do vermelho.</p></div>
+ <nav class="atl" aria-label="Guias de dívidas">
+  <a href="#dividas/boa-ou-ruim"><b>Dívida boa ou ruim?</b><span>O teste e quanto custa cada crédito</span></a>
+  <a href="#dividas/imovel"><b>Financiar imóvel</b><span>Taxas, prazos, FGTS e simulador</span></a>
+  <a href="#dividas/carro"><b>Financiar carro</b><span>Entrada, prazo e o custo total</span></a>
+  <a href="#dividas/renegociar"><b>Renegociar</b><span>Por onde começar e os seus direitos</span></a>
+ </nav>
  <div class="grid" id="l-dividas"></div>
+
+ <!-- guias fixos de dívidas (27/12/2026): taxas em TXD no script, revisar 1x por mês -->
+ <section class="sec" id="g-boa-ou-ruim"><div class="sech"><h2>Dívida boa ou dívida ruim?<small>O mesmo empréstimo pode ser bom para uma família e ruim para outra</small></h2></div>
+  <div class="fgc">
+   <div class="box"><h3>Pode ser uma dívida boa quando</h3><ul class="lst">
+    <li><b>Constrói algo:</b> paga um imóvel, um estudo ou uma ferramenta de trabalho que continua com você.</li>
+    <li><b>Tem juro baixo para o mercado</b> e você comparou o CET em mais de um banco.</li>
+    <li><b>Cabe com folga:</b> todas as parcelas somadas ficam em até 30% da renda, e a reserva de emergência continua de pé.</li>
+   </ul></div>
+   <div class="box"><h3>Vira dívida ruim quando</h3><ul class="lst">
+    <li><b>Paga consumo que já acabou:</b> viagem, mercado, presente no rotativo ou no cheque especial.</li>
+    <li><b>É escolhida pela parcela,</b> sem olhar o prazo e o total pago.</li>
+    <li><b>Serve para pagar outra dívida</b> sem baixar o juro nem mudar o orçamento.</li>
+   </ul></div>
+  </div>
+  <div class="box" style="margin-top:20px"><h3>Quanto custa cada dívida, por ano</h3><p class="muted" style="font-size:15px;margin:4px 0 16px">Juro médio cobrado de pessoas físicas</p><ul class="rk" id="dv-tx"></ul>
+   <p class="note" id="dv-fonte"></p></div>
+  <p class="note">CET é o Custo Efetivo Total: juros, tarifas, seguros e impostos em um número só. O banco é obrigado a informar antes de você assinar. Compare sempre pelo CET, nunca pela parcela.</p>
+ </section>
+
+ <section class="sec" id="g-imovel"><div class="sech"><h2>Financiamento imobiliário<small>A dívida mais longa da vida pede a conta mais cuidadosa</small></h2></div>
+  <div class="fins">
+   <div><em>0,93% ao mês</em>cerca de 11,8% ao ano + TR: o meio da tabela entre 12 bancos em novembro de 2026</div>
+   <div><em>até 35 anos</em>prazo máximo mais comum, 420 meses</div>
+   <div><em>20% de entrada</em>é o mais comum: os bancos costumam financiar até 80% do imóvel</div>
+   <div><em>R$ 2,25 milhões</em>é o teto do imóvel para usar o FGTS e as regras do SFH</div>
+  </div>
+  <div class="box scroll"><h3 style="margin-bottom:8px">Em qual linha você se encaixa</h3><table>
+   <thead><tr><th>Linha</th><th>Renda da família por mês</th><th>Imóvel até</th><th>Juros ao ano</th></tr></thead>
+   <tbody>
+    <tr><td>Minha Casa, Minha Vida, Faixa 1</td><td>Até R$ 3.200</td><td>R$ 210 mil a R$ 275 mil, conforme a cidade</td><td>A partir de 4%</td></tr>
+    <tr><td>Faixa 2</td><td>Até R$ 5.000</td><td>R$ 210 mil a R$ 275 mil, conforme a cidade</td><td>A partir de 4,75%</td></tr>
+    <tr><td>Faixa 3</td><td>Até R$ 9.600</td><td>R$ 400 mil</td><td>7,66% a 8,16%</td></tr>
+    <tr><td>Faixa 4, classe média</td><td>Até R$ 13.000</td><td>R$ 600 mil</td><td>10%</td></tr>
+    <tr><td>SFH, com recursos da poupança</td><td>Sem limite</td><td>R$ 2,25 milhões</td><td>No máximo 12% + TR</td></tr>
+    <tr><td>SFI, imóveis acima do teto</td><td>Sem limite</td><td>Sem teto</td><td>Livre, definido pelo banco</td></tr>
+   </tbody></table>
+   <p class="note">Em 17/12/2026 o Conselho do FGTS aprovou juro de 9% para parte da Faixa 4 e teto maior nas Faixas 1 e 2. Até 23/12 ainda não havia data para valer. As taxas do programa mudam por região e para quem tem FGTS: confirme na simulação.</p></div>
+
+  <div class="calc" style="margin-top:20px">
+   <div class="box">
+    <h3 style="margin-bottom:6px">Simulador do imóvel: SAC ou Price?</h3>
+    <p class="muted" style="font-size:15px;margin-bottom:16px">Na SAC a parcela começa maior e cai. Na Price ela é fixa e você paga mais juros.</p>
+    <div class="fields">
+     <div><label for="im-v">Valor do imóvel (R$)</label><input id="im-v" type="number" inputmode="numeric" value="500000" min="0" step="1000"></div>
+     <div><label for="im-e">Entrada, com FGTS (R$)</label><input id="im-e" type="number" inputmode="numeric" value="100000" min="0" step="1000"></div>
+     <div><label for="im-a">Prazo (anos)</label><input id="im-a" type="number" inputmode="numeric" value="30" min="1" max="35"></div>
+     <div><label for="im-t">Juros ao ano (%)</label><input id="im-t" type="number" inputmode="decimal" value="11.8" min="0" step="0.1"></div>
+     <div><label for="im-x">Amortização extra por mês (R$)</label><input id="im-x" type="number" inputmode="numeric" value="300" min="0" step="50"></div>
+    </div>
+   </div>
+   <div class="res" id="im-r" aria-live="polite"></div>
+  </div>
+  <p class="note">Simulação educativa, sem TR, seguros obrigatórios (morte e invalidez, danos ao imóvel) e tarifas, que aumentam a parcela. O valor final é o da proposta do banco.</p>
+
+  <ol class="steps" style="margin-top:20px">
+   <li><div><h4>Some o custo de comprar, não só a entrada</h4><p>ITBI, escritura e registro costumam levar de 4% a 5% do preço, fora avaliação, mudança e reforma. Esse dinheiro sai à vista.</p></div></li>
+   <li><div><h4>Use o FGTS a seu favor</h4><p>Vale na entrada, para amortizar, quitar ou reduzir parcelas. Em geral: 3 anos de trabalho com FGTS, imóvel urbano para morar, nenhum outro financiamento no SFH e nenhum imóvel residencial na cidade onde mora ou trabalha.</p></div></li>
+   <li><div><h4>Peça proposta em pelo menos três bancos</h4><p>Mesmo prazo, mesma entrada, mesma tabela. Compare o CET e pergunte quais produtos são exigidos para chegar àquela taxa.</p></div></li>
+   <li><div><h4>Amortize e escolha reduzir o prazo</h4><p>13º, férias e bônus rendem mais aqui no começo do contrato, quando a dívida é maior. Reduzir o prazo economiza mais juros do que reduzir a parcela.</p></div></li>
+   <li><div><h4>Se o juro cair, leve a dívida para outro banco</h4><p>É a portabilidade. Os custos da transferência entre os bancos não podem ser cobrados de você, e o banco atual tem 5 dias úteis para responder, muitas vezes com contraproposta.</p></div></li>
+  </ol>
+  <div class="aviso">Atrasou? Procure o banco antes da carta do cartório. Depois da notificação são 15 dias para pagar os atrasados. No imóvel residencial, ainda dá para regularizar até o banco registrar o imóvel no nome dele, 30 dias depois. Em seguida vem o leilão.</div>
+ </section>
+
+ <section class="sec" id="g-carro"><div class="sech"><h2>Financiamento de carro<small>O carro perde valor enquanto a dívida rende juros para o banco</small></h2></div>
+  <div class="fins">
+   <div><em>26,3% ao ano</em>juro médio para veículos em outubro de 2026, perto de 2% ao mês</div>
+   <div><em>0,8% a 3,4% ao mês</em>da menor à maior taxa entre 40 instituições, no começo de dezembro</div>
+   <div><em>1,18% x 1,93%</em>ao mês: bancos de montadoras contra os demais bancos e financeiras</div>
+  </div>
+  <div class="calc">
+   <div class="box">
+    <h3 style="margin-bottom:6px">Simulador do carro</h3>
+    <p class="muted" style="font-size:15px;margin-bottom:16px">Mude a entrada e o prazo e veja o que acontece com o total.</p>
+    <div class="fields">
+     <div><label for="ca-v">Preço do carro (R$)</label><input id="ca-v" type="number" inputmode="numeric" value="80000" min="0" step="1000"></div>
+     <div><label for="ca-e">Entrada (R$)</label><input id="ca-e" type="number" inputmode="numeric" value="24000" min="0" step="1000"></div>
+     <div><label for="ca-n">Parcelas (meses)</label><input id="ca-n" type="number" inputmode="numeric" value="48" min="1" max="84"></div>
+     <div><label for="ca-t">Juros ao mês (%)</label><input id="ca-t" type="number" inputmode="decimal" value="1.96" min="0" step="0.01"></div>
+    </div>
+   </div>
+   <div class="res" id="ca-r" aria-live="polite"></div>
+  </div>
+  <div class="box scroll" style="margin-top:20px"><h3 style="margin-bottom:8px">O mesmo carro de R$ 80 mil, a 1,96% ao mês</h3><table>
+   <thead><tr><th>Entrada e prazo</th><th>Parcela</th><th>Só de juros</th><th>Total pago pelo carro</th></tr></thead><tbody id="ca-tab"></tbody></table>
+   <p class="note">Sem IOF, tarifas e seguros, que entram no CET.</p></div>
+  <div class="seg" id="dv-carro" style="margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))"></div>
+  <div class="aviso">Atrasou? O carro é a garantia, e o banco pode pedir a busca e apreensão. Depois que ele é apreendido por ordem da Justiça, são 5 dias para pagar a dívida inteira, não só os atrasados. Se o leilão não cobrir o saldo, a diferença continua sendo sua. Por isso, negocie antes.</div>
+ </section>
+
+ <section class="sec" id="g-renegociar"><div class="sech"><h2>Renegociar dívidas<small>84,2 milhões de brasileiros estavam com o nome sujo em setembro de 2026, segundo a Serasa</small></h2></div>
+  <ol class="steps">
+   <li><div><h4>Liste tudo em uma folha</h4><p>Credor, valor de hoje, juro ao mês, atraso e se há garantia. O Registrato, do Banco Central, mostra de graça os seus empréstimos e financiamentos.</p></div></li>
+   <li><div><h4>Defina a ordem</h4><p>Primeiro as contas que mantêm a casa funcionando e as dívidas que podem levar o imóvel ou o carro. Depois, a de juro mais alto.</p></div></li>
+   <li><div><h4>Descubra quanto cabe por mês</h4><p>Faça a conta antes de ligar. Acordo que não cabe no orçamento quebra, e você perde o desconto.</p></div></li>
+   <li><div><h4>Negocie pelo canal oficial e peça por escrito</h4><p>App ou agência do banco, consumidor.gov.br, Serasa ou Procon. Pergunte o valor total com desconto, à vista e parcelado, e o CET.</p></div></li>
+   <li><div><h4>Guarde o acordo e confira o nome</h4><p>Depois do pagamento, ou da primeira parcela do acordo, o credor tem 5 dias úteis para tirar o seu nome do cadastro.</p></div></li>
+  </ol>
+
+  <div class="calc" style="margin-top:20px">
+   <div class="box">
+    <h3 style="margin-bottom:6px">Vale a pena trocar a dívida?</h3>
+    <p class="muted" style="font-size:15px;margin-bottom:16px">Compare a dívida de hoje com a proposta nova, seja um acordo ou um crédito mais barato.</p>
+    <div class="fields">
+     <div><label for="tr-v">Quanto você deve hoje (R$)</label><input id="tr-v" type="number" inputmode="numeric" value="10000" min="0" step="100"></div>
+     <div><label for="tr-t">Juro atual ao mês (%)</label><input id="tr-t" type="number" inputmode="decimal" value="7.4" min="0" step="0.1"></div>
+     <div><label for="tr-n">Parcelas que faltam</label><input id="tr-n" type="number" inputmode="numeric" value="24" min="1"></div>
+     <div><label for="tr-p">Parcela da proposta (R$)</label><input id="tr-p" type="number" inputmode="numeric" value="560" min="0" step="10"></div>
+     <div><label for="tr-m">Número de parcelas da proposta</label><input id="tr-m" type="number" inputmode="numeric" value="24" min="1"></div>
+    </div>
+   </div>
+   <div class="res" id="tr-r" aria-live="polite"></div>
+  </div>
+  <p class="note">Exemplo preenchido com o juro médio do cheque especial. Use os números do seu contrato.</p>
+
+  <div class="box scroll" style="margin-top:20px"><h3 style="margin-bottom:8px">Qual caminho para cada situação</h3><table>
+   <thead><tr><th>A sua situação</th><th>O caminho</th><th>O cuidado</th></tr></thead>
+   <tbody>
+    <tr><td>Rotativo ou cheque especial</td><td>Trocar por um crédito mais barato, como o consignado, e parar de usar o limite</td><td>Sem mudar o orçamento, você fica com as duas dívidas</td></tr>
+    <tr><td>Parcela em dia, mas pesada</td><td>Portabilidade para um banco com CET menor</td><td>Parcela menor com prazo maior pode custar mais no total</td></tr>
+    <tr><td>Dívida atrasada, nome sujo</td><td>Acordo com desconto, de preferência à vista</td><td>Confirme se o boleto está no nome do credor</td></tr>
+    <tr><td>Imóvel ou carro financiado em atraso</td><td>Falar com o banco já no primeiro atraso: pausa, prazo maior ou atrasados no saldo</td><td>Pausa não é perdão: os juros continuam</td></tr>
+    <tr><td>A renda não paga as dívidas e o básico</td><td>Lei do Superendividamento, pelo Procon, Defensoria ou Justiça: um plano único de até 5 anos</td><td>Não inclui financiamento de imóvel nem dívida com garantia real</td></tr>
+   </tbody></table></div>
+  <div class="fgc" style="margin-top:20px">
+   <div class="box"><h3>Desenrola 3.0: ainda não começou</h3><ul class="lst">
+    <li><b>Situação em 22/12/2026:</b> aprovado no Congresso, à espera da sanção. As negociações são esperadas a partir de fevereiro de 2027.</li>
+    <li><b>Para quem:</b> pessoas físicas e MEI, com dívida de valor original abaixo de R$ 10 mil e atraso entre 720 e 1.645 dias, contados em 25/09/2026.</li>
+    <li><b>O desconto de 90%</b> é o mínimo que o governo exige ao comprar as dívidas. Não é promessa de desconto para cada pessoa.</li>
+   </ul></div>
+   <div class="box"><h3>Não caia em golpe</h3><ul class="lst">
+    <li><b>Ninguém cobra adiantado</b> para liberar empréstimo ou limpar o seu nome.</li>
+    <li><b>Link do Desenrola no WhatsApp</b> é golpe: as negociações ainda não abriram.</li>
+    <li><b>Antes de pagar,</b> confira no boleto ou no Pix se quem recebe é o credor da dívida.</li>
+    <li><b>Cobrança com ameaça</b> ou que expõe você é proibida pelo Código de Defesa do Consumidor.</li>
+   </ul></div>
+  </div>
+  <p class="note">Fontes desta página: Banco Central (nota de crédito de 27/11/2026 e taxas por instituição de novembro e dezembro), Ministério das Cidades (Portaria 333/2026), Leis 9.514/1997 e 14.181/2021, Decreto-Lei 911/1969, Resolução CMN 4.292/2013, Agência Gov, Agência Brasil, InvestNews, O Tempo e Serasa. Conteúdo educativo, conferido em 27/12/2026. Não é recomendação de banco nem de crédito.</p>
+ </section>
 </section>
 
 <!-- PATRIMÔNIO -->
 <section class="view" id="v-patrimonio" style="--c:var(--pat)">
  <div class="phead"><span class="tag">Patrimônio</span><h1>O que você constrói e o que você deixa</h1><p>Imóvel, carro, consórcio, financiamento, herança e sucessão: as grandes decisões da vida financeira.</p></div>
+ <a class="mr" href="#dividas/imovel"><span><b>Vai financiar imóvel ou carro?</b>Taxas, prazos, FGTS e simuladores estão no guia de Dívidas.</span><i>Abrir o guia</i></a>
  <div class="grid" id="l-patrimonio"></div>
 </section>
 
@@ -555,7 +707,7 @@ footer a:hover{color:var(--blue)}
 <script>
 {
 const T={org:['Organização','#6FD3A6'],div:['Dívidas','#FF5A5F'],car:['Cartões','#C6E36A'],inv:['Investimentos','#80BDFB'],seg:['Seguros','#4FD1D9'],apo:['Aposentadoria','#B49CF4'],imp:['Impostos','#F4BE5E'],pat:['Patrimônio','#8A5CF6'],com:['Comportamento','#F28DB4'],mer:['Mercado','#FF8A3D']};
-const TH=[["mercado", "mer", "Selic, inflação, dólar, bolsa e o mundo"], ["organizacao", "org", "Orçamento, reserva, metas, 13º e o seu banco"], ["dividas", "div", "Juros, renegociação, nome sujo e empréstimos"], ["cartoes", "car", "Fatura, anuidade, milhas e cashback"], ["investimentos", "inv", "Renda fixa, ações, fundos, ETFs e o que dizem as casas de análise"], ["seguros", "seg", "Vida, saúde, auto e residencial"], ["aposentadoria", "apo", "INSS, previdência e independência financeira"], ["impostos", "imp", "IR, tributação dos investimentos, IPVA e IPTU"], ["patrimonio", "pat", "Imóvel, carro, consórcio e herança"], ["comportamento", "com", "Consumo, hábitos, família e golpes"]];
+const TH=[["mercado", "mer", "Selic, inflação, dólar, bolsa e o mundo"], ["organizacao", "org", "Orçamento, reserva, metas, 13º e o seu banco"], ["dividas", "div", "Financiamento de imóvel e carro, renegociação e juros"], ["cartoes", "car", "Fatura, anuidade, milhas e cashback"], ["investimentos", "inv", "Renda fixa, ações, fundos, ETFs e o que dizem as casas de análise"], ["seguros", "seg", "Vida, saúde, auto e residencial"], ["aposentadoria", "apo", "INSS, previdência e independência financeira"], ["impostos", "imp", "IR, tributação dos investimentos, IPVA e IPTU"], ["patrimonio", "pat", "Imóvel, carro, consórcio e herança"], ["comportamento", "com", "Consumo, hábitos, família e golpes"]];
 // Cada notícia: resumo próprio + o que muda para você + veículo, data e link da matéria original.
 const SUB={"organizacao": [["orcamento", "Orçamento"], ["reserva-de-emergencia", "Reserva de emergência"], ["metas", "Metas"], ["salario-e-13o", "Salário e 13º"], ["bancos-e-pix", "Bancos e Pix"], ["renda-que-oscila", "Renda que oscila"]], "dividas": [["renegociacao", "Renegociação"], ["nome-sujo-e-score", "Nome sujo e score"], ["emprestimos", "Empréstimos"], ["cheque-especial", "Cheque especial"], ["consignado", "Consignado"], ["panorama-das-dividas", "Panorama das dívidas"]], "cartoes": [["fatura-e-rotativo", "Fatura e rotativo"], ["anuidade", "Anuidade"], ["limite-e-parcelamento", "Limite e parcelamento"], ["milhas", "Milhas"], ["cashback", "Cashback"]], "investimentos": [["renda-fixa", "Renda fixa"], ["tesouro-direto", "Tesouro Direto"], ["cdb-lci-e-lca", "CDB, LCI e LCA"], ["fgc", "FGC"], ["acoes", "Ações"], ["fundos-imobiliarios", "Fundos imobiliários"], ["multimercado", "Multimercado"], ["etf", "ETF"], ["exterior", "Exterior"], ["cripto", "Cripto"], ["analises-das-casas", "Análises das casas"]], "seguros": [["seguro-de-vida", "Seguro de vida"], ["plano-de-saude", "Plano de saúde"], ["seguro-auto", "Seguro auto"], ["residencial", "Residencial"], ["protecao-da-renda", "Proteção da renda"]], "aposentadoria": [["inss", "INSS"], ["previdencia-privada", "Previdência privada"], ["independencia-financeira", "Independência financeira"], ["viver-de-renda", "Viver de renda"]], "impostos": [["declaracao-do-ir", "Declaração do IR"], ["restituicao-e-malha-fina", "Restituição e malha fina"], ["ir-nos-investimentos", "IR nos investimentos"], ["ipva-e-iptu", "IPVA e IPTU"], ["mei-e-carne-leao", "MEI e carnê-leão"]], "patrimonio": [["comprar-ou-alugar", "Comprar ou alugar"], ["financiamento-imobiliario", "Financiamento imobiliário"], ["consorcio", "Consórcio"], ["carro", "Carro"], ["heranca-e-inventario", "Herança e inventário"], ["sucessao", "Sucessão"]], "comportamento": [["habitos", "Hábitos"], ["consumo-e-compras", "Consumo e compras"], ["dinheiro-a-dois", "Dinheiro a dois"], ["filhos-e-mesada", "Filhos e mesada"], ["golpes", "Golpes"], ["direitos-do-consumidor", "Direitos do consumidor"]], "mercado": [["selic-e-copom", "Selic e Copom"], ["inflacao", "Inflação"], ["dolar", "Dólar"], ["bolsa", "Bolsa"], ["contas-publicas", "Contas públicas"], ["mundo", "Mundo"]]};
 /* ===== ATUALIZAÇÃO AUTOMÁTICA (editado por _scripts/atualizar.py) ===== */
@@ -695,12 +847,15 @@ if(fd&&fd.cats&&Object.keys(fd.cats).length){
 if(!(ib&&ib.acoes)&&!(fd&&fd.cats)){const h=document.getElementById('h-rank');if(h)h.style.display='none'}
 })();
 
+/* guias fixos com link direto: #dividas/imovel, #dividas/carro, #dividas/renegociar, #dividas/boa-ou-ruim */
+const GUIAS=['boa-ou-ruim','imovel','carro','renegociar'];
+const irGuia=()=>{const [h,g]=location.hash.slice(1).split('/');if(h==='dividas'&&GUIAS.includes(g))document.getElementById('g-'+g).scrollIntoView()};
 /* abas */
 const views=['inicio',...TH.map(x=>x[0])];
-const show=()=>{let h=location.hash.slice(1);let sub='';if(h.includes('/')){[h,sub]=h.split('/');const th=TH.find(x=>x[0]===h);if(th)lista(h,th[1],sub)}if(h==='assinar'){return}if(h==='hoje'||h==='fontes'){views.forEach(v=>document.getElementById('v-'+v).classList.toggle('on',v==='inicio'));document.getElementById(h).scrollIntoView();return}if(!views.includes(h))h='inicio';
+const show=()=>{let h=location.hash.slice(1);let sub='';if(h.includes('/')){[h,sub]=h.split('/');if(h==='dividas'&&GUIAS.includes(sub))sub='';const th=TH.find(x=>x[0]===h);if(th)lista(h,th[1],sub)}if(h==='assinar'){return}if(h==='hoje'||h==='fontes'){views.forEach(v=>document.getElementById('v-'+v).classList.toggle('on',v==='inicio'));document.getElementById(h).scrollIntoView();return}if(!views.includes(h))h='inicio';
  views.forEach(v=>document.getElementById('v-'+v).classList.toggle('on',v===h));
  document.querySelectorAll('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+h;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})});
- window.scrollTo(0,0)};
+ window.scrollTo(0,0);irGuia()};
 window.addEventListener('hashchange',show);show();
 
 
@@ -714,6 +869,37 @@ const calc=()=>{const p=val('pts'),pr=val('preco'),b=val('bonus'),al=val('alvo')
  document.getElementById('barra').style.background=cpm<=al?'var(--car)':'var(--div)';
  document.getElementById('ver').textContent=!al?'':cpm<=al?'Dentro do seu limite.':'Acima do que você aceita pagar: espere uma promoção melhor.'};
 ['pts','preco','bonus','alvo'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
+
+/* guias de dívidas: taxas médias (revisar 1x por mês com a nota de crédito do Banco Central) */
+const TXD=[['Rotativo do cartão',446],['Cheque especial',136.1],['Empréstimo pessoal',113.8],['Consignado',28.3],['Financiamento de veículo',26.3],['Financiamento imobiliário',11.8]];
+put('dv-tx',TXD.map(([n,v])=>`<li><span>${esc(n)}</span><span class="bt"><i style="width:${Math.max(1,v/446*100)}%;background:var(--c)"></i></span><span class="bv">${v.toLocaleString('pt-BR')}%</span></li>`).join(''));
+put('dv-fonte','Fonte: Banco Central, outubro de 2026. No imóvel, taxa mediana de 12 bancos em novembro de 2026, mais TR. Dívida nova no rotativo tem um freio: juros e encargos somados não podem passar de 100% do valor original.');
+put('dv-carro',guide([
+ {n:'Banco da montadora',w:'Carro novo, muitas vezes com “taxa zero”',q:[['A favor','Costuma ter o menor juro, principalmente com entrada alta e prazo curto.'],['Cuidado','Pergunte o preço à vista. Se o desconto some no financiamento, o juro está escondido no preço.']]},
+ {n:'Seu banco ou cooperativa',w:'Carro novo ou usado',q:[['A favor','Dá para chegar à loja com o crédito aprovado e negociar como quem paga à vista.'],['Cuidado','Carro mais velho costuma ter juro maior e prazo menor.']]},
+ {n:'Financeira indicada pela loja',w:'A oferta que aparece na mesa do vendedor',q:[['A favor','É rápido e a aprovação costuma ser mais fácil.'],['Cuidado','Seguro, garantia estendida e tarifas podem vir embutidos. Peça o CET e recuse o que não pediu: venda casada é proibida.']]},
+ {n:'Consórcio ou juntar e pagar à vista',w:'Para quem pode esperar',q:[['A favor','Juntar é o mais barato: o dinheiro rende e o desconto à vista é seu. O consórcio não tem juros.'],['Cuidado','Consórcio tem taxa de administração e reajuste, e o carro só vem no sorteio ou no lance.']]}
+],'#FF5A5F'));
+const num=(id,min=0,max=1e9)=>Math.min(max,Math.max(min,val(id)));
+const r0=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const pmt=(p,i,n)=>i?p*i/(1-Math.pow(1+i,-n)):p/n;
+const lin=(a,b)=>`<div class="ln"><span>${a}</span><b>${b}</b></div>`;
+const tempo=m=>{const a=Math.floor(m/12),k=m%12;return [a?a+(a>1?' anos':' ano'):'',k?k+(k>1?' meses':' mês'):''].filter(Boolean).join(' e ')};
+const cImovel=()=>{const p=num('im-v')-num('im-e'),n=Math.round(num('im-a',1,35)*12),i=Math.pow(1+num('im-t',0,100)/100,1/12)-1,x=num('im-x');
+ if(p<=0){put('im-r','<span class="muted">Com essa entrada, não sobra nada para financiar.</span>');return}
+ const am=p/n,s1=am+p*i,su=am*(1+i),sj=p*i*(n+1)/2,pr=pmt(p,i,n),pj=pr*n-p;
+ let sd=p,m=0,j=0;while(sd>.005&&m<n){j+=sd*i;sd-=am+x;m++}
+ put('im-r',`<span class="muted">Você financia ${r0(p)}. Primeira parcela na SAC</span><span class="v">${r0(s1)}</span>`+lin('SAC: última parcela',r0(su))+lin('SAC: total de juros',r0(sj))+lin('Price: parcela fixa',r0(pr))+lin('Price: total de juros',r0(pj))+lin('Renda para a SAC pesar até 30%',r0(s1/.3))+(x&&m<n?`<span class="ok">Com ${r0(x)} a mais por mês na SAC, você termina ${tempo(n-m)} antes e economiza ${r0(sj-j)} em juros.</span>`:''))};
+const cCarro=()=>{const v=num('ca-v'),e=num('ca-e'),n=Math.round(num('ca-n',1,120)),i=num('ca-t',0,50)/100,p=v-e;
+ if(p<=0){put('ca-r','<span class="muted">Com essa entrada, não sobra nada para financiar.</span>');return}
+ const k=pmt(p,i,n),j=k*n-p;
+ put('ca-r',`<span class="muted">Parcela de ${n}x</span><span class="v">${r0(k)}</span>`+lin('Valor financiado',r0(p))+lin('Só de juros',r0(j))+lin('Total pago pelo carro',r0(v+j))+lin('Juros ao ano',((Math.pow(1+i,12)-1)*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%')+`<span class="ok">Os juros somam ${Math.round(j/v*100)}% do preço do carro.</span>`)};
+put('ca-tab',[[50,24],[30,36],[30,48],[20,60],[0,60]].map(([e,n])=>{const p=8e4*(1-e/100),k=pmt(p,.0196,n);return `<tr><td>${e?e+'% de entrada':'Sem entrada'}, ${n}x</td><td>${r0(k)}</td><td>${r0(k*n-p)}</td><td>${r0(8e4+k*n-p)}</td></tr>`}).join(''));
+const cTroca=()=>{const v=num('tr-v'),i=num('tr-t',0,100)/100,n=Math.round(num('tr-n',1,600)),q=num('tr-p'),m=Math.round(num('tr-m',1,600));const a=pmt(v,i,n)*n,b=q*m,d=a-b;
+ let taxa='';if(v>0&&b>v){let lo=0,hi=5;for(let k=0;k<80;k++){const z=(lo+hi)/2;pmt(v,z,m)>q?hi=z:lo=z}taxa=(lo*100).toLocaleString('pt-BR',{maximumFractionDigits:2})+'% ao mês'}
+ put('tr-r',`<span class="muted">${d>=0?'A proposta economiza':'A proposta custa a mais'}</span><span class="v" style="color:var(${d>=0?'--org':'--div'})">${r0(Math.abs(d))}</span>`+lin('Dívida de hoje: parcela',r0(a/n))+lin('Dívida de hoje: total a pagar',r0(a))+lin('Proposta: total a pagar',r0(b))+(v>0&&q>0?lin('Juro embutido na proposta',taxa||'nenhum'+(b<v?', há desconto':'')):'')+`<span class="ok">${d<0?'Não vale a pena pelo total: peça outra proposta.':q>a/n?'Economiza no total, mas a parcela fica maior. Veja se cabe no mês.':'Parcela e total menores. Confirme o CET antes de assinar.'}</span>`)};
+[[cImovel,['im-v','im-e','im-a','im-t','im-x']],[cCarro,['ca-v','ca-e','ca-n','ca-t']],[cTroca,['tr-v','tr-t','tr-n','tr-p','tr-m']]].forEach(([f,ids])=>{ids.forEach(id=>document.getElementById(id).addEventListener('input',f));f()});
+irGuia();
 
 /* cadastro do resumo semanal */
 const LEAD_ENDPOINT=/(github\.io|adrianomilagres\.com\.br)$/.test(location.hostname)?"https://script.google.com/macros/s/AKfycbyky1FqwOb9c_AzgJaXIpGFzGDjBs3IPvge1oe4Odnu2inM7E9AqbIPHxAD18EEON4blw/exec":""; // site publicado grava na planilha "Leads - Landing Page da Bio" (origem portal); na prévia fica em modo teste.
