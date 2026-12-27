@@ -201,12 +201,14 @@ body{font-size:18px;line-height:1.55}
 .wrap{padding-inline:var(--g)}
 .mast .wrap{flex-wrap:wrap;gap:4px 12px;min-height:0;padding-block:12px 10px}.mast .r{display:contents}.mast .clb{width:44px;height:44px;margin-left:auto}.mast img{height:24px}
 .mast .date{flex:0 0 100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;text-align:left;font-size:14px;line-height:1.4}.mast .date br{display:none}.upd{margin:0;font-size:14px}
-/* barra fixa embaixo com todos os temas, em duas fileiras (#pe) */
-html{scroll-padding-top:16px}body{padding-bottom:100px}
-nav.tabs{display:none}
-#pe{display:block;position:fixed;inset:auto 0 0;z-index:21;background:#142022;border-top:1px solid rgba(255,255,255,.2);padding:3px 3px calc(3px + env(safe-area-inset-bottom,0px))}
-#pe div{display:flex}#pe a{flex:1 1 auto;display:grid;justify-items:center;align-content:center;gap:2px;min-height:46px;padding:3px 2px;font-size:clamp(10.5px,3.25vw,15px);line-height:1.2;color:var(--c);border-radius:8px;white-space:nowrap}
-#pe svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#pe .on{background:rgba(255,255,255,.12);box-shadow:inset 0 2px 0 var(--c)}
+/* barra fixa embaixo; "Todos" abre o menu com os 11 itens (#nav) */
+html{scroll-padding-top:16px}body{padding-bottom:70px}
+#pe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;inset:auto 0 0;z-index:21;background:#142022;border-top:1px solid rgba(255,255,255,.2);padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px))}
+#pe a,#pe button{display:grid;justify-items:center;align-content:center;gap:3px;min-height:60px;padding:4px 0;font:inherit;font-size:clamp(12.5px,3.7vw,15px);line-height:1.2;color:var(--c);background:none;border:0;border-radius:10px;cursor:pointer;white-space:nowrap}
+#pe svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#pe .on{background:rgba(255,255,255,.1);box-shadow:inset 0 2px 0 var(--c)}
+nav.tabs{display:none}.temas nav.tabs{display:block;position:fixed;inset:0 0 68px;z-index:20;background:var(--bg);backdrop-filter:none;overflow-y:auto;border:0}.temas{overflow:hidden}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:20px var(--g)}nav.tabs .wrap::before{content:"Escolha um tema";grid-column:1/-1;font-size:27px;line-height:1.2;margin-bottom:4px}
+nav.tabs a{display:flex;align-items:center;min-height:62px;padding:8px 12px;font-size:clamp(16.5px,4.8vw,19px);opacity:1;background:var(--panel);border:1px solid transparent;border-left:4px solid var(--c);border-radius:10px}nav.tabs a.on{border-color:var(--c)}
 .ticker{font-size:15px}.ticker .wrap{padding:12px var(--g);gap:24px}.ticker em{font-size:18px}.ticker small{font-size:14px}
 .card,.box,.res,.news,.vazio,.steps li,.slides,.bctl,.phead,.mr,.tmap{margin-inline:calc(var(--g)*-1)}
 .card,.box,.res,.news,.steps li,.slides,.slide,.tmap{border-radius:0}
@@ -588,22 +590,12 @@ footer{margin-top:0;font-size:16px}footer .cols{grid-template-columns:minmax(0,1
 
 </main>
 
-<nav id="pe" aria-label="Temas">
- <div>
-  <a href="#inicio" style="--c:var(--blue)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9.5V20h14V9.5M10 20v-6h4v6"/></svg>Início</a>
-  <a href="#mercado" style="--c:var(--mer)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg>Mercado</a>
-  <a href="#organizacao" style="--c:var(--org)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6.5h9M11 12.5h9M11 18.5h9"/></svg>Organização</a>
-  <a href="#dividas" style="--c:var(--div)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Dívidas</a>
-  <a href="#cartoes" style="--c:var(--car)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v13H3zM3 10h18M7 15h4"/></svg>Cartões</a>
-  <a href="#seguros" style="--c:var(--seg)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>Seguros</a>
- </div>
- <div>
-  <a href="#investimentos" style="--c:var(--inv)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20v-6h3v6M11 20V9h3v11M16 20V4h3v16"/></svg>Investimentos</a>
-  <a href="#aposentadoria" style="--c:var(--apo)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0118 0zM12 12v7a2 2 0 004 0M12 3v0"/></svg>Aposentadoria</a>
-  <a href="#impostos" style="--c:var(--imp)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M7.5 5a2.5 2.5 0 100 5 2.5 2.5 0 000-5M16.5 14a2.5 2.5 0 100 5 2.5 2.5 0 000-5"/></svg>Impostos</a>
-  <a href="#patrimonio" style="--c:var(--pat)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14zM9 21v-5h6v5M9 10h1M14 10h1"/></svg>Patrimônio</a>
-  <a href="#comportamento" style="--c:var(--com)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/></svg>Comportamento</a>
- </div>
+<nav id="pe" aria-label="Atalhos">
+ <a href="#inicio" style="--c:var(--blue)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9.5V20h14V9.5M10 20v-6h4v6"/></svg>Início</a>
+ <a href="#mercado" style="--c:var(--mer)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg>Mercado</a>
+ <a href="#organizacao" style="--c:var(--org)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6.5h9M11 12.5h9M11 18.5h9"/></svg>Organização</a>
+ <a href="#dividas" style="--c:var(--div)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Dívidas</a>
+ <button type="button" id="pe-t" style="--c:var(--text)" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Todos</span></button>
 </nav>
 
 <footer><div class="wrap cols">
@@ -767,8 +759,13 @@ const show=()=>{let h=location.hash.slice(1);let sub='';if(h.includes('/')){[h,s
  document.querySelectorAll('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+h;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})});
  window.scrollTo(0,0)};
 window.addEventListener('hashchange',show);show();
-/* celular: marca o tema aberto na barra de baixo */
-{const marca=()=>{const at=document.querySelector('#nav a.on'),h=at?at.getAttribute('href'):'#inicio';document.querySelectorAll('#pe a').forEach(a=>{const o=a.getAttribute('href')===h;a.classList.toggle('on',o);if(o)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
+/* celular: barra fixa embaixo e menu com todos os temas */
+{const B=document.body,bt=document.getElementById('pe-t');
+const abre=v=>{B.classList.toggle('temas',v);bt.setAttribute('aria-expanded',v);bt.lastElementChild.textContent=v?'Fechar':'Todos'};
+const marca=()=>{const at=document.querySelector('#nav a.on'),h=at?at.getAttribute('href'):'#inicio';let f=false;document.querySelectorAll('#pe a').forEach(a=>{const o=a.getAttribute('href')===h;a.classList.toggle('on',o);f=f||o});bt.classList.toggle('on',!f);bt.style.setProperty('--c',f||!at?'var(--text)':at.style.getPropertyValue('--c'))};
+bt.addEventListener('click',()=>abre(!B.classList.contains('temas')));
+document.querySelectorAll('#nav a,#pe a').forEach(a=>a.addEventListener('click',()=>abre(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')abre(false)});
 window.addEventListener('hashchange',marca);marca()}
 
 /* calculadora de milheiro */
